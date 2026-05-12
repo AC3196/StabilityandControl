@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!-- saved from url=(0102)https://www-esdu-com.ezproxy1.bath.ac.uk/cgi-bin/header.pl?sess=unibath_1260418091614nrr&p=esdu_72023a -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+	<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+
+   <title></title>
+   <!--<base target="_parent">--><base href="." target="_parent">
+
+   <link rel="StyleSheet" href="./esdu.css" type="text/css">
+   <link rel="StyleSheet" href="./bootstrap.min.css" type="text/css">
+   <link rel="StyleSheet" href="./esdudocumentheader.css" type="text/css">
+
+   <script language="JavaScript" type="text/javascript" src="./common.js.download"></script>
+   <script language="JavaScript" type="text/javascript">
+
+   function runProgram()
+   {
+      let sess_id   = "unibath_1260418091614nrr";
+      let selObj    = document.getElementById('selectprog');
+      let selIndex  = selObj.selectedIndex;
+      let param_str = selObj.options[selIndex].value;
+      let p         = param_str.split("::");
+
+      // Do different things depending on what type of program we have got
+      if ( p[0] == "tba" )
+      {
+		window.open("/toolbox/ui/" + p[1] + "?sess=" + sess_id, '_blank');
+      }
+      else if ( p[0] == "ep" )
+      {
+         window.open("/toolbox/uiepolv1/ui?sess=" + sess_id + "&esduid=" + p[1], '_blank');
+      }
+      else if ( (p[0] == "vpm") || (p[0] == "matlab") ) // hack because of naming convention confusion
+      {
+         location.href = "/cgi-bin/ps.pl?sess=" + sess_id + "&t=vpm&p=" + p[1];
+      }
+      else if ( p[0] == "vpwin" )
+      {
+         location.href = "/cgi-bin/ps.pl?sess=" + sess_id + "&t=vpwin&p=" + p[1];
+      }
+      else if ( p[0] == "vpexcel" )
+      {
+         location.href = "/cgi-bin/ps.pl?sess=" + sess_id + "&t=vpexcel&p=" + p[1];
+      }
+      return false;
+
+   }
+
+function runAG()
+{
+	let sess_id  = "unibath_1260418091614nrr";
+	let selObj   = document.getElementById('selectgraph');
+	let selVal   = selObj.options[selObj.selectedIndex].value;
+
+	try {
+		const agArray = selVal.split("::")
+		let ag = agArray[0];
+		let isbeta = agArray[1];
+
+		if ( ag != "null" )
+		{
+			window.open('/cgi-bin/ps.pl?sess=' + sess_id + '&t=ag&p=' + ag + '&tag5=' + isbeta, '_blank');
+		}
+	} catch {
+	}
+	return false;
+}
+
+   </script>
+
+</head>
+
+<body id="headerbody" marginwidth="0" marginheight="0">
+
+<div class="container-fluid" style="margin: 3px;">
+	<div class="row">
+		<div class="header-title col-sm-4">
+         <a href="https://www-esdu-com.ezproxy1.bath.ac.uk/cgi-bin/ps.pl?sess=unibath_1260418091614nrr&amp;t=gen&amp;p=home"><img src="./esduicon-white.svg" class="header-logo"></a>
+			<a href="https://www-esdu-com.ezproxy1.bath.ac.uk/cgi-bin/ps.pl?sess=unibath_1260418091614nrr&amp;t=doc&amp;p=esdu_72023a" class="header-docref" title="Go to document summary">ESDU 72023</a>
+		</div>
+
+		<div class="col-sm-8 text-nowrap text-right">
+			<form class="form-inline">
+				<div class="form-group">
+	<select class="form-control input-xs header-control" id="selectgraph">
+      <option value="null">Select a graph to view</option>
+       <option value="ig_72023a-f1::y">Figure 1 - &#946;</option>
+       <option value="ig_72023a-f2::y">Figure 2 - &#946;</option>
+       <option value="ig_72023a-f3::y">Figure 3 - &#946;</option>
+       <option value="ig_72023a-f4::y">Figure 4 - &#946;</option>
+       <option value="ig_72023a-f5::y">Figure 5 - &#946;</option>
+       <option value="ig_72023a-f6a::y">Figure 6a - &#946;</option>
+       <option value="ig_72023a-f6b::y">Figure 6b - &#946;</option>
+	</select>
+</div>
+<button type="button" class="btn btn-default btn-sm" onclick="runAG();" style="margin-right:20px;">View</button>
+
+				<div class="form-group">
+	<select class="form-control input-xs header-control" id="selectprog">
+     <option value="null" selected="selected">Select a program to run</option>
+<option value="ep::ep_a7223v10">ESDUpac A7223 v1.0</option>
+	</select>
+</div>
+<button type="button" class="btn btn-default btn-sm" onclick="runProgram()" style="margin-right:20px;">Run</button>
+
+				<a href="https://www-esdu-com.ezproxy1.bath.ac.uk/__session/unibath_1260418091614nrr/esdu_72023a.pdf" target="_blank"><div class="btn btn-default btn-sm" title="Open full screen in new tab"><i class="glyphicon glyphicon-new-window header-glyph" title="Open full screen in new tab" alt="Full screen"></i></div></a>
+				<a href="https://www-esdu-com.ezproxy1.bath.ac.uk/cgi-bin/ps.pl?sess=unibath_1260418091614nrr&amp;t=doc&amp;p=esdu_72023a"></a><div class="btn btn-default btn-sm"><a href="https://www-esdu-com.ezproxy1.bath.ac.uk/cgi-bin/ps.pl?sess=unibath_1260418091614nrr&amp;t=doc&amp;p=esdu_72023a"><i class="glyphicon glyphicon-list-alt header-glyph" title="Go to document summary"></i></a>
+			
+		</div></form>
+	</div>
+</div>
+
+
+
+
+</div></body></html>

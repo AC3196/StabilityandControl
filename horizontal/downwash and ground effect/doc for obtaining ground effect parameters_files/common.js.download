@@ -1,0 +1,320 @@
+//
+// generic Javascript used on multiple ESDU pages
+//
+// requires jquery
+
+// 'CONSTANTS'
+var cCLOSED = 'none';
+var cOPEN   = 'block';
+var cSELECTEDTAB = 'selectedtab';
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//
+// DIV HANDLING
+
+// Simple toggle div visibility function
+function toggleDiv(divid, speed)
+{
+	if ($('#'+divid).is(":visible"))
+	{
+		$('#'+divid).slideUp(speed);
+		setESDUCookie(divid, cCLOSED);
+	}
+	else
+	{
+		$('#'+divid).slideDown(speed);
+		setESDUCookie(divid, cOPEN);
+	}
+}
+
+// Toggle a divs visibility and change text at the same time
+function toggleDivText(divid, speed, textid, textshow, texthide)
+{
+	// Show the text depending on the div visibility
+	if ($('#'+divid).is(":visible"))
+	{
+		$('#'+divid).slideUp(speed);
+		$('#'+textid).text(textshow);
+		setESDUCookie(divid, cCLOSED);
+		$('#'+textid).blur();  // Keeps IE happy - remove focus
+	}
+	else
+	{
+		$('#'+divid).slideDown(speed);
+		$('#'+textid).text(texthide);
+		setESDUCookie(divid, cOPEN);
+		$('#'+textid).blur();  // Keeps IE happy - remove focus
+	}
+}
+
+
+// Toggle a divs visibility and change background image at the same time
+function toggleDivImage(divid, speed, linkid, imgshow, imghide)
+{
+	// Show the text depending on the div visibility
+	if ($('#'+divid).is(":visible"))
+	{
+		$('#'+divid).slideUp(speed);
+		$('#'+linkid).css('background-image', 'url('+imghide+')');
+		$('#'+linkid).blur();  // Keeps IE happy - remove focus
+		setESDUCookie(divid, cCLOSED);
+	}
+	else
+	{
+		$('#'+divid).slideDown(speed);
+		$('#'+linkid).css('background-image', 'url('+imgshow+')');
+		$('#'+linkid).blur();  // Keeps IE happy - remove focus
+		setESDUCookie(divid, cOPEN);
+	}
+}
+
+
+// Toggle a divs visibility and change class at the same time
+function toggleDivClass(divid, speed, linkid, openedclass, closedclass)
+{
+	// Show the text depending on the div visibility
+	if ($('#'+divid).is(":visible"))
+	{
+		$('#'+divid).slideUp(speed);
+		$('#'+linkid).addClass(closedclass);
+		$('#'+linkid).removeClass(openedclass);
+		$('#'+linkid).blur();  // Keeps IE happy - remove focus
+		setESDUCookie(divid, cCLOSED);
+	}
+	else
+	{
+		$('#'+divid).slideDown(speed);
+		$('#'+linkid).addClass(openedclass);
+		$('#'+linkid).removeClass(closedclass);
+		$('#'+linkid).blur();  // Keeps IE happy - remove focus
+		setESDUCookie(divid, cOPEN);
+	}
+}
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//
+function switchTabContentsContainer(target_id, tabsarray)
+{
+   // for the 'tabs' on most engineering pages
+
+   // TABS: Turn off all the current tabs and set the tab style to default
+   for (var i=0; i<tabsarray.length; i++)
+   {
+      $('#menu_'+tabsarray[i]).attr('class', ''); // Remove any class style
+      $('#menu_'+tabsarray[i]).blur();            // Lose focus
+   }
+	// Set the class to current
+   $('#menu_'+target_id).attr('class', 'current');
+
+
+   // DIVS: Check that the required div isn't already there
+   if (!$('#'+target_id).is(":visible"))
+	{
+	   // Hide all the current tabs
+	   for (var i=0; i<tabsarray.length; i++)
+	   {
+	      $('#'+tabsarray[i]).hide();                 // Hide all content
+	   }
+
+	   //... and display the requested one and style the tab a href
+	   $('#'+target_id).fadeIn(500);
+	}
+
+   // Write away the selected tab, minus the leading 'con'
+   setESDUCookie(cSELECTEDTAB, target_id.slice(3));
+}
+
+
+function switchSidebarTabContentsContainer(target_id, tabsarray)
+{
+   // For the 'tabs' in sidebars on most of the marketing pages
+   // Currently just calls switchTabContentsContainer()
+   switchTabContentsContainer(target_id, tabsarray);
+}
+
+
+function setTab(tab_target, tabsarray)
+{
+
+	// Naming convention is
+	//    tab name 			= thing
+	//    corresponding div = conthing
+
+   var found_it = false;
+
+   // We might have a 'tabscontainer' or a 'sidebartabscontainer'.  Toggle accordingly...
+   var x = $('#con' + tab_target);
+   if (x.length)
+	{
+	   if ($('.tabbarcontainer').length)
+	   {
+         switchTabContentsContainer('con'+tab_target, tabsarray);
+         found_it = true;
+      }
+      else if ($('.sidebartabcontainer').length)
+	   {
+         switchSidebarTabContentsContainer('con'+tab_target, tabsarray);
+         found_it = true;
+      }
+	}
+
+   // Back to the top of the page...
+   window.scrollTo(0,0);
+
+   return found_it;
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//
+function AreCookiesEnabled()
+{
+   // Requires JQuery
+   var r = false;
+
+   var esdutest = "ESDUTESTCOOKIE";
+
+   $.cookie(esdutest, true);    // try to create a cookie
+   if ( $.cookie(esdutest) )
+   {
+      r = true;
+      $.cookie(esdutest, null); // delete it
+   }
+
+   return r;
+
+}
+
+
+function getESDUCookie(n)
+{
+	return $.cookie('esdu_'+n);
+}
+
+
+function setESDUCookie(n,v,t)
+{
+   $.cookie('esdu_'+n, v );
+}
+
+function deleteESDUCookie(n,t)
+{
+	$.cookie('esdu_'+n, null);
+}
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//
+//
+// Javascript used to run programs, graphs etc
+//
+
+function ShowHelpPopup(root_cgi, sess, help_page)
+{
+	var show_help_window = window.open(root_cgi + "/ps.pl?sess=" + sess + "&t=help&p=" + help_page, "show_help_window", "resizable=yes,width=500,height=500,status=no,scrollbars=yes");
+	show_help_window.focus();
+}
+
+function OpenURL(url, width, height)
+{
+	var pname = RandomString();
+	var vpj_window = window.open(url, pname, "resizable=yes,width=" + width + ",height=" + height + ",status=yes,scrollbars=yes");
+	vpj_window.focus();
+	self.name = "main";
+}
+
+function OpenAG(root, sess, page, isbeta)
+{
+	var pname = RandomString();
+	var ag_window = window.open(root+ "/ps.pl?sess=" + sess + "&t=ag&p=" + page + "&tag5=" + isbeta, pname, "resizable=yes,width=1200,height=700,status=yes,scrollbars=yes");
+	ag_window.focus();
+	self.name = "main";
+}
+
+function ShowProductdemoPopup(demo, width_in, height_in )
+{
+   var pd_window = window.open("/productdemos/online/" + demo + "/index.html", "pd", "resizable=yes,width=" + width_in + ",height=" + height_in + ",status=yes");
+   pd_window.focus();
+   self.name = "main";
+}
+
+function ShowLicPopup(root_cgi, sess, page_request)
+{
+   if ( page_request == 'null')
+   {
+      alert('No licences are required for any VIEWpacs in your subscription');
+   }
+   else
+   {
+      var lic = window.open(root_cgi + "/licence_key_generator.pl?sess=" + sess + "&t=vpgen&p=" + page_request, "lic", "resizable=yes,width=500,height=400,status=no,scrollbars=yes");
+      lic.focus();
+   }
+}
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//
+// USEFUL UTILITIES
+
+function RandomString()
+{
+    var text = "";
+    var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+    for( var i=0; i < 5; i++ )
+        text += possible.charAt(Math.floor(Math.random() * possible.length));
+
+    return text;
+}
+
+function scrollToClass(cls)
+{
+   var x = $('.'+cls);
+   if (x.length)
+   {
+      // If the required node is not in the viewport then scroll to it...
+      // (using jquery.viewport.min.js from http://www.appelsiini.net/projects/viewport)
+      if ( x.is(":in-viewport") == false )
+      {
+         // Scroll to the required div, with an offset of 200px from the top of the page...
+         var ofs = x.offset().top-200;
+         $('html, body').animate({
+         	scrollTop: ofs
+         }, 1000);
+      }
+
+   	// Using the jquery color plugin turn the div yellow and then slowly back to none (ie white)
+      x.animate({
+         backgroundColor: 'yellow'
+         }, 1500, function() {
+           $(this).animate({
+            backgroundColor: 'none'
+           }, 10000);
+      });
+
+   }
+}
+
+function getURLParameterByName(name)
+{
+    // SL addition to cop with &amp; vs &
+    var u = window.location.search.replace(/\&amp\;/gi, '&');
+
+    name = name.replace(/[\[]/, "\\\[").replace(/[\]]/, "\\\]");
+    var regexS = "[\\?&]" + name + "=([^&#]*)";
+    var regex = new RegExp(regexS);
+    // (original) var results = regex.exec(window.location.search);
+
+    var results = regex.exec(u);
+    if(results == null)
+      return "";
+    else
+      return decodeURIComponent(results[1].replace(/\+/g, " "));
+}
+
+function FakeHRef(url)
+{
+   window.location.href=url;
+}
+
+

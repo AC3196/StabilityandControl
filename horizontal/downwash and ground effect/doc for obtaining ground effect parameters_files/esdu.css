@@ -1,0 +1,1786 @@
+﻿/*  CSS basic styles for ESDU web site v7 */
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    /* this forces a vertical scrollbar which prevents a centering 'jump' */
+    overflow-y: scroll;
+    /* This forces IE phone to stop messing with font sizes */
+    -ms-text-size-adjust: none;
+}
+
+
+@font-face {
+    font-family: Gibson-Medium;
+    src: url("fonts/Gibson-Medium.otf") format("opentype");
+}
+
+@font-face {
+    font-family: Industry-Demi;
+    src: url("fonts/Industry-Demi.otf") format("opentype");
+}
+
+@font-face {
+    font-family: Poppins-Light;
+    src: url("fonts/Poppins-Light.ttf") format("truetype");
+}
+
+body {
+    background-color: White;
+    font-family: "Poppins-Light", Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    /* color: #333333; */
+}
+
+p {
+    padding: 5px 0px 5px 0px;
+}
+
+h2 {
+    font-size: 16px;
+    font-weight: normal;
+    color: #1000E8;
+}
+
+h3 {
+    font-size: 14px;
+    font-weight: normal;
+    color: #1000E8;
+}
+
+a {
+    color: #FF3E39;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+a:visited {
+    color: #FF3E39;
+}
+
+img {
+    border: none;
+}
+
+ul {
+    list-style: disc outside;
+    /*list-style-image: url(/images/arrow8x8.gif);*/
+    border: none;
+    padding: 0px 0px 0px 25px;
+    margin: 2px 0px 2px 8px;
+}
+
+ol {
+    /*list-style: decimal outside;*/
+    border: none;
+    padding: 0px 0px 0px 25px;
+    margin: 2px 0px 2px 8px;
+}
+
+/*
+hr {
+   clear:both;
+   background-color: #CCCCCC;
+   color: #CCCCCC;
+   border: 0px;
+   height: 1px;
+   width: 100%;
+   margin: 5px 0px 5px 0px;
+}
+*/
+
+/* Class to centre content in the browser */
+.wrapper {
+    margin: 0 auto;
+    position: relative;
+    max-width: 1000px;
+    /* width: 90%; */
+}
+
+#testing {
+    border-top: 1px solid gray;
+    border-bottom: 1px solid gray;
+    background-color: #CCCCCC;
+    height: 24px;
+}
+
+/* Styles for nav bar --------------------------------------------------------------------------------------------- */
+#navwrapper {
+    z-index: 9500;
+    width: 100%;
+    display: block;
+    border-top: 3px solid #1000E8;
+    margin-top: 0px;
+    padding-top: 0px;
+    height: 30px;
+}
+
+#navbar {
+    background-color: #fff;
+    font-size: 13px;
+    vertical-align: middle;
+    display: table;
+    color: Gray;
+    width: 100%;
+    margin-top: 3px;
+}
+
+#navbar a, #navbar a:visited {
+    color: #002D5F;
+}
+
+#navleft, #navright {
+    display: table-cell;
+    text-align: right;
+    vertical-align: top;
+    padding: 0px;
+}
+
+#navright {
+    text-align: right;
+    width: 200px;
+}
+
+#searchcontainer {
+    background-color: #F0EEF2;
+    padding: 1px 2px 1px 2px;
+    color: #2F4F4F;
+    border: 1px solid #959EAF;
+    width: 200px;
+    float: right;
+    margin-top:3px;
+}
+
+#search_string {
+    font-size: 13px;
+    background-color: #F0EEF2;
+    border: none;
+    padding: 0px;
+    width: 170px;
+}
+
+.searchbutton {
+    background: transparent;
+    border: 0;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+/* Styles for tab/menu hybrid --------------------------------------------------------------------------------------------- */
+
+#tabmenucontainer {
+    position: relative;
+    z-index: 9000;
+}
+
+#tabmenu {
+    position: absolute;
+    z-index: 9001;
+    font-size: 16px;
+    font-weight: normal;
+    bottom: 0px;
+    right: 100px;
+    margin: 0px;
+    padding: 0px;
+    margin-bottom: 6px;
+    /* to match .tabmenu ul li a bottom padding */
+}
+
+#tabmenulist {
+    list-style-type: none;
+    margin: 0px;
+    padding: 0px;
+}
+
+#tabmenulist li {
+    display: inline;
+    padding: 4px 20px 7px 20px;
+    /* bottom padding to match .tabmenu margin */
+    background: #1000E8;
+    margin: 0px 5px 0px 0px;
+    border-top: 1px solid #1000E8;
+    border-left: 1px solid #1000E8;
+    border-right: 1px solid #1000E8;
+}
+
+#tabmenulist li.current {
+    border-bottom: 1px solid white;
+    background: #FFFFFF;
+}
+
+#tabmenulist li a {
+    color: white;
+    text-decoration: none;
+}
+
+#tabmenulist li.current a {
+    color: #000000;
+}
+
+#tabmenulist li.withsub {
+    background-image: url(/images/menu_down.png);
+    background-repeat: no-repeat;
+    background-position: 90% 55%;
+    padding-right: 25px;
+}
+
+#tabmenulist li:hover {
+    /* background-color:#F8F8F8; */
+    background-color: #EDEDED;
+    border-bottom: 1px solid #EDEDED;
+}
+
+#tabmenulist li:hover a {
+    color: #1A314D;
+    /* text-decoration: underline; */
+}
+
+/* To display child menus.... */
+#tabmenulist li:hover div {
+    display: block;
+    animation: fade_in_show 0.3s
+}
+
+@keyframes fade_in_show {
+    0% {
+         opacity: 0;
+    }
+
+    100% {
+         opacity: 1;
+    }
+}
+
+#tabmenulist .lhs {
+    float: left;
+    width: 46%;
+}
+
+#tabmenulist .rhs {
+    float: right;
+    width: 46%;
+}
+
+/* The contents submenu */
+#tabmenucontents {
+    background-color: #EDEDED;
+    border-left: 1px solid #999999;
+    box-shadow: 2px 3px 2px rgba(68, 68, 68, 0.75);
+    display: none;
+    font-size: 13px;
+    margin: 0;
+    padding: 10px;
+    position: absolute;
+    top: 30px;
+    left: -180px;
+    width: 600px;
+    z-index: 9005;
+}
+
+#tabmenucontents ul li {
+    list-style-type: none;
+    background-color: #EDEDED;
+    text-decoration: none;
+    display: block;
+    padding: 0px 0px 0px 0px;
+    margin: 2px 0px 2px 0px;
+    color: #2A33AA;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+}
+
+#tabmenucontents ul li a {
+    text-decoration: none;
+    color: #2A33AA;
+}
+
+#tabmenucontents ul li a:hover {
+    text-decoration: underline;
+    color: #FF3E39;
+}
+
+#tabmenucontents .sectionhead {
+    font-size: 16px;
+}
+
+#tabmenucontents .trial {
+    font-size: 13px;
+    margin: 7px;
+    padding: 7px;
+    border: 1px solid white;
+}
+
+/* The aboutus submenu */
+#tabmenuaboutus {
+    background-color: #EDEDED;
+    border-left: 1px solid #999999;
+    box-shadow: 2px 3px 2px rgba(68, 68, 68, 0.75);
+    display: none;
+    font-size: 13px;
+    margin: 0;
+    padding: 10px;
+    position: absolute;
+    top: 30px;
+    left: -80px;
+    width: 600px;
+    z-index: 9005;
+}
+
+#tabmenuaboutus ul li {
+    list-style-type: none;
+    background-color: #EDEDED;
+    text-decoration: none;
+    display: block;
+    padding: 0px 0px 0px 0px;
+    margin: 2px 0px 2px 0px;
+    color: #2A33AA;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+}
+
+#tabmenuaboutus ul li a {
+    text-decoration: none;
+    color: #2A33AA;
+}
+
+#tabmenuaboutus ul li a:hover {
+    text-decoration: underline;
+    color: #FF3E39;
+}
+
+#tabmenuaboutus .sectionhead {
+    font-size: 16px;
+}
+
+/* Styles for trial/academic page --------------------------------------------------------------------------------------------- */
+
+#prewrapper {
+    margin: auto;
+    padding: 30px 0 0;
+    width: 600px;
+}
+
+#precontent {
+    background: none repeat scroll 0 0 #FFFFFF;
+    border: 1px solid #E5E5E5;
+    box-shadow: 0 4px 10px -1px rgba(200, 200, 200, 0.7);
+    font-weight: normal;
+    margin-left: 8px;
+    padding: 26px 24px 46px;
+}
+
+#precontent p {
+    margin-top: 20px;
+}
+
+#precontent button {
+    width: 400px;
+    padding: 5px;
+    margin: 5px;
+}
+
+#prewrapper h1 {
+    color: #1000E8;
+    font-size: 25px;
+    font-weight: normal;
+    margin-left: 0px;
+    padding-left: 70px;
+    background-image: url(/images/headers/esdu.svg);
+    background-repeat: no-repeat;
+    background-position: left center;
+    text-decoration: none;
+    border: none;
+}
+
+#prelicence {
+    border: 1px solid red;
+    margin-top: 20px;
+    padding: 7px;
+}
+
+/* Styles for login page --------------------------------------------------------------------------------------------- */
+
+#login {
+    margin: auto;
+    padding: 114px 0 0;
+    max-width: 320px;
+}
+
+#loginform {
+    background: none repeat scroll 0 0 #FFFFFF;
+    border: 1px solid #E5E5E5;
+    box-shadow: 0 4px 10px -1px rgba(200, 200, 200, 0.7);
+    font-weight: normal;
+    margin-left: 8px;
+    padding: 26px 24px 46px;
+}
+
+/* Styles for menus --------------------------------------------------------------------------------------------- */
+
+#esdumenu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    /* font-size: 14px; */
+    float: right;
+    position: relative;
+}
+
+
+/* CSS for each Parent Item */
+#esdumenu li {
+    list-style-image: none;
+    text-align: left;
+    float: left;
+    position: relative;
+}
+
+#esdumenu .withsub {
+    background-image: url(/images/menu_down.png);
+    background-repeat: no-repeat;
+    background-position: right center;
+    padding-right: 18px;
+}
+
+#esdumenu .topimg {
+    border: none;
+    padding: 0px 4px 0px 0px;
+    vertical-align: middle;
+}
+
+#esdumenu li a, #esdumenu li a:visited {
+    float: left;
+    display: block;
+    padding: 4px 10px 4px 10px;
+    text-decoration: none;
+    margin-right: 0px;
+}
+
+#esdumenu li .divider {
+    border-bottom: 1px solid #1000E8;
+}
+
+#esdumenu li .tbrefl2 {
+    white-space: normal;
+    vertical-align: top;
+    margin-left: 35px;
+    /* min-width: 400px; */
+    padding: 0px 0px 0px 0px;
+}
+
+/* 
+Change background color and font color 
+of parent items when mouse hover 
+*/
+#esdumenu li:hover a, #esdumenu li a:hover {
+    /* background: #F8F8F8; */
+    background: #EDEDED;
+    color: #000;
+}
+
+/* 
+Apply to group of Child Items
+Each Child Item will be invisible by default
+*/
+#esdumenu ul {
+    display: none;
+    background: #EDEDED;
+    float: none;
+    position: absolute;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    top: 1.7em;
+    left: 0;
+    box-shadow: 2px 3px 2px rgba(68, 68, 68, 0.75);
+}
+
+/* Each Child Item will be visible if mouse hover */
+#esdumenu li:hover ul {
+    display: block;
+}
+
+#esdumenu ul li {
+    float: none;
+    clear: none;
+    margin: 0;
+    padding: 0;
+    width: auto;
+    color: black;
+}
+
+/* Reset and re style link of each child item */
+#esdumenu li:hover ul li a, #esdumenu ul li a {
+    line-height: 170%;
+    display: block;
+    padding: 5px 6px 7px 20px;
+    float: none;
+    background: none;
+    min-width: 175px;
+    font-weight: normal;
+}
+
+#esdumenu li:hover ul li a:hover, #esdumenu ul li a:hover {
+    /* background: none; */
+    color: #FF3E39;
+    text-decoration: underline;
+}
+
+.esdumenu_sub {
+    border-left: 1px solid #666666;
+    margin-left: 7px;
+}
+
+/* Styles for main non-nav divs --------------------------------------------------------------------------------------------- */
+
+/* Generic content wrapper */
+#content {
+    margin-top: 5px;
+}
+
+#emergencymessage {
+    background-color: yellow;
+    text-align: center;
+    font-size: 10px;
+    font-weight: normal;
+    padding: 5px;
+    border: 1px solid red;
+    color: red;
+}
+
+#emergencymessage_quiet {
+    background-color: white;
+    text-align: center;
+    font-size: 10px;
+    font-weight: normal;
+    padding: 5px;
+    border: 0px solid red;
+    margin-bottom: 5px;
+    color: red;
+}
+
+#blockedmessage {
+    background-color: yellow;
+    text-align: center;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 5px;
+    border: 0px solid red;
+    margin-bottom: 5px;
+    color: red;
+}
+
+.customermessage {
+    background-color: yellow;
+    padding: 5px;
+    border: 1px solid red;
+    color: red;
+    margin-right: 30px;
+    margin-top: 10px;
+}
+
+.betamessage {
+    border: 1px solid #1000E8;
+    padding: 5px 7px;
+    background-color: aliceblue;
+    margin: 10px 0px;
+}
+
+#headeresdu {
+    height: 68px;
+    width: 100%;
+    border-bottom: 1px solid #1000E8;
+    padding-bottom: 7px;
+    color: #1000E8; /* black #1000E8; */
+    text-decoration: none;
+    font-family: Gibson-Medium;
+}
+
+#headeresdu a {
+    color: #1000E8; /* black #1000E8; */
+    text-decoration: none;
+}
+
+#headeresdu a:hover {
+    color: #FF3E39;
+    text-decoration: none;
+}
+
+#headeresdutext {
+    font-size: 43px;
+    padding-left: 0px;
+}
+
+#headerbyaccuris {
+    font-size: 14px;
+    padding-left: 3px;
+}
+
+.errorpage #headeresdu {
+    padding-top: 25px;
+}
+
+#headeresdulogo {
+    width: 60px;
+    text-decoration: none;
+    border: none;
+}
+
+#headeresdutitle {
+    display: table-cell;
+    padding-left: 18px;
+    text-align: left;
+    color: White;
+    font-family: Arial, Helvetica, Sans-Serif;
+    font-size: 30px;
+    padding-top: 20px;
+}
+
+#headeresdutitle a {
+    color: white;
+    text-decoration: none;
+}
+
+#headertitle {
+    padding-left: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    display: table;
+    width: 99%
+}
+
+#headertitle>div {
+    display: table-cell;
+}
+
+.headerrequestbutton {
+    text-align: right;
+    vertical-align: middle;
+}
+
+.headermaintitle {
+    color: #1000E8;
+    font-size: 30px;
+    font-weight: normal;
+}
+
+.headermaintitle2 {
+    color: #1000E8;
+    font-size: 24px;
+    font-weight: normal;
+}
+
+.headersubtitle {
+    color: #1000E8;
+    font-size: 18px;
+    font-weight: normal;
+}
+
+.headersubtitle2 {
+    color: #1000E8;
+    font-size: 18px;
+    font-weight: normal;
+}
+
+.imgleft {
+    float: left;
+    margin: 10px 20px 10px 0px;
+}
+
+.imgright {
+    float: right;
+    margin: 10px 0px 10px 20px;
+}
+
+/* Styles for footer --------------------------------------------------------------------------------------------- */
+
+#footer {
+    clear: both;
+}
+
+.footer {
+    display: table;
+    background-color: #33383E;
+    width: 100%;
+    color: white;
+}
+
+.footer .footerrow {
+    display: table-row;
+}
+
+.footer .footercol {
+    display: table-cell;
+    padding: 15px 15px;
+    vertical-align: top;
+}
+
+.footer .footerlogo {
+    vertical-align: top;
+    width: 160px;
+}
+
+.footer .footernarrow {
+    width: 105px;
+}
+
+.footer .footermiddling {
+    width: 250px;
+}
+
+.footer .footerlist {
+    line-height: 20px;
+}
+
+.footer a:hover {
+    color: #FF3E39;
+    text-decoration: none;
+}
+
+.footer .footersmall {
+    font-size: 10px;
+}
+
+.footer .footerright {
+    text-align: right;
+}
+
+.sociallink {
+    width: 25px;
+    margin-right: 10px;
+}
+
+.footer1 {
+    color: white;
+}
+
+.footer1 a, .footer1 a:visited {
+    color: white;
+    text-decoration: none;
+}
+
+.footer1 a:hover {
+    color: #FF3E39;
+    text-decoration: none;
+}
+
+.footer2 {
+    color: #B3B3B3;
+    margin-bottom: 50px;
+}
+
+.footer2 a, .footer2 a:visited {
+    color: #B3B3B3;
+    text-decoration: none;
+}
+
+.footer2 a:hover {
+    color: #FF3E39;
+    text-decoration: none;
+}
+/* Styles for divs in the lhs bar --------------------------------------------------------------------------------------------- */
+
+.sidebar {
+    padding: 7px 0px 7px 0px;
+    font-size: 12px;
+    margin: 0px;
+}
+
+.sidebarpic {
+    padding-top: 40px;
+}
+
+.sidebargroup {
+    border-top: 1px solid silver;
+}
+
+
+.sidebargroupfirst {
+    border-top: 1px hidden;
+}
+
+.sidebarheader, .sidebarheader:link, .sidebarheader:visited, .sidebarheaderstatic {
+    display: block;
+    padding: 5px 20px 5px 0px;
+    min-height: 20px;
+    color: black;
+}
+
+.sidebarheader:link {
+    text-decoration: none;
+}
+
+.sidebarheaderstatic {
+    cursor: default;
+}
+
+.sidebarheaderopened {
+    font-weight: bold;
+    background-image: url('/images/menu_up.png');
+    background-repeat: no-repeat;
+    background-position: right 40%;
+}
+
+.sidebarheaderclosed {
+    font-weight: normal;
+    text-decoration: none;
+    background-image: url('/images/menu_down.png');
+    background-repeat: no-repeat;
+    background-position: right 40%;
+}
+
+.sidebarblock, .sidebarblockstatic {
+    padding: 3px 0px 15px 0px;
+}
+
+.sidebarblock {
+    display: none;
+}
+
+.sidebarlist {
+    list-style: disc outside;
+    /* list-style-image: url(/images/arrow8x8.gif);*/
+    border: none;
+    padding: 0px 0px 0px 15px;
+    margin: 2px 0px 2px 8px;
+}
+
+/*
+#locationblock ul {
+   list-style-type:disc;
+   list-style-position:outside;
+   padding-left:8px;
+}
+*/
+#locationblock ul .simple {
+    list-style: none;
+    padding-left: 10px;
+}
+
+/* The call-to-action button -------------------------------------------------------------------------------------------------- */
+/* from http://css-tricks.com/examples/ButtonMaker/ */
+
+.requestbutton, .requestbutton:visited {
+    border: 1px solid #1000E8;
+    background: #EDEDED;
+    width: 150px;
+    margin: 10px 0px 10px 0px;
+    padding: 1px 1px;
+    -webkit-border-radius: 14px;
+    -moz-border-radius: 14px;
+    border-radius: 14px;
+    color: black;
+    font-size: 13px;
+    font-family: Poppins-Light, Arial, Helvetica, Sans-Serif;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+}
+
+.requestbutton:hover {
+    background: #1000E8;
+    color: white;
+    text-decoration: none;
+}
+
+.requestbutton:active {
+    border-top-color: #1b435e;
+    background: #1b435e;
+}
+
+.runbutton, .runbutton:visited {
+    border: 1px solid #1000E8;
+    background: #EDEDED;
+    width: 100px;
+    margin: 10px 0px 10px 0px;
+    padding: 1px 1px;
+    -webkit-border-radius: 14px;
+    -moz-border-radius: 14px;
+    border-radius: 14px;
+    color: black;
+    font-size: 13px;
+    font-family: Poppins-Light, Arial, Helvetica, Sans-Serif;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+}
+
+.runbutton:hover {
+    background: #1000E8;
+    color: white;
+    text-decoration: none;
+}
+
+.runbutton:active {
+    border-top-color: #1b435e;
+    background: #1b435e;
+}
+
+.runbutton-smaller {
+    font-size: smaller;
+    width: 80px;
+    margin: 7px 0px 7px 0px;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    border-radius: 10px;
+}
+
+/* link to scroll the page to the top - rendered as an up arrow icon in the bottom right of the viewport */
+.scrollup {
+    width: 48px;
+    height: 48px;
+    opacity: 0.3;
+    position: fixed;
+    bottom: 30px;
+    right: 20px;
+    display: none;
+    text-indent: -9999px;
+    background: url('/images/icon_top.png') no-repeat;
+    z-index: 99;
+    cursor: pointer;
+}
+
+/* CONTENTS TABLE STYLES */
+
+/* A very minimal set of row colours */
+
+.contabletitle {
+    margin-top: 15px;
+}
+
+.contable {
+    display: table;
+    border-collapse: collapse;
+    margin-left: 20px;
+    margin-top: 15px;
+    margin-bottom: 35px;
+    text-align: left;
+}
+
+.contable th {
+    /* background: #E6F2FE; */
+    vertical-align: baseline;
+    padding: 5px 7px 5px 7px;
+    border-bottom: 1px solid #1000E8;
+    border-top: none;
+    border-left: none;
+    border-right: 1px solid #EBEBEB;
+    font-weight: normal;
+    text-align: left;
+}
+
+.contable th:first-child {
+    width: 130px;
+}
+
+.contable th:last-child {
+    border-right: none;
+}
+
+.contable td {
+    display: table-cell;
+    vertical-align: top;
+    padding: 5px 7px 10px 7px;
+    border-left: 1px solid #EBEBEB;
+    border-right: none;
+    border-top: 1px solid #EBEBEB;
+}
+
+.contable td:first-child {
+    border-left: none;
+}
+
+.contable tr:hover {
+    /* background: #E6FFD5; */
+}
+
+.contable .descriptionblock {
+    display: block;
+    background-color: #F0EEF2;
+    padding: 7px 7px 7px 15px;
+    margin-top: 5px;
+}
+
+.contable .assoc {
+    font-size:90%;
+    margin-left: 15px;
+}
+
+/*
+.contable ul {
+   list-style-image: none;
+   list-style-type: none;
+   padding-left: 0px;
+   margin-left: 0px;
+}
+*/
+
+/*
+.conerrorbox {
+   color: White;
+   background-color: #79AB08;
+   border: 1px solid #008000;
+   padding: 7px;
+   margin-top:7px;
+   margin-bottom:15px;
+}
+
+.conerrorbox a, .conerrorbox a:visited {
+   color: #F8FBFF;
+   font-weight:bold;
+}
+*/
+
+.conerrorbox {
+    border: 1px solid #CCCCCC;
+    padding: 7px;
+    margin-top: 7px;
+    margin-bottom: 15px;
+}
+
+.nosubwarning {
+    color: #1000E8;
+    font-weight: bold;;
+}
+
+.conabstract {
+    /* line-height: 1.5em; */
+}
+
+.progtable {
+    display: table;
+    border-collapse: collapse;
+    margin: 0px 0px 0px 0px;
+    text-align: left;
+}
+
+.progtable td {
+    display: table-cell;
+    vertical-align: top;
+    padding: 3px 7px 3px 3px;
+    border: none;
+}
+
+.toolboxlist li {
+    margin: 15px 0px 25px 0px;
+}
+
+.toolboxabstract {
+    margin: 0px 0px 25px 30px;
+}
+
+.runtoolbox {
+    margin-left: 30px;
+}
+
+#toolboxiewarning {
+    border: 2px solid red;
+    background-color: yellow;
+    font-weight: bold;
+    padding: 15px;
+    margin: 7px 0px 7px 0px;
+}
+
+
+/* Marketing etc styles ------------------------------------------------------------------------------------------------------ */
+.mktggrouping {
+    border-top: 1px solid #DCDCDC;
+    padding: 7px;
+    margin: 10px 15px 5px 15px;
+    clear: both;
+}
+
+.mktggrouping>h2, .mktggrouping>h2 a {
+    font-size: 16px;
+    font-weight: normal;
+    color: #1000E8;
+}
+
+.mktggrouping .imgright {
+    width: 150px;
+    float: right;
+    border: 1px solid #CCCCCC;
+    margin-left: 15px;
+    margin-bottom: 10px;
+}
+
+.mktggrouping .imgright2 {
+    width: 250px;
+    float: right;
+    border: 1px solid #CCCCCC;
+    padding: 10px;
+    margin-left: 15px;
+    margin-bottom: 30px;
+}
+
+.mktgheading {
+    font-size: 20px;
+    font-weight: normal;
+    color: #1000E8;
+    margin: 0px 0px 10px 0px;
+}
+
+.mktgsubheading {
+    font-size: 15px;
+    font-weight: normal;
+    color: #1000E8;
+    margin: 5px 0px 10px 0px;
+}
+
+/* Tabs and tabbed container styles ------------------------------------------------------------------------------------------------------ */
+
+#concontainer {
+    clear: both;
+}
+
+.congeneral {
+    padding: 7px 0px 7px 10px;
+    text-align: left;
+}
+
+.consummary {
+    text-align: justify;
+}
+
+.congeneral>h1 {
+    padding-top: 20px;
+}
+
+.congeneral>h1:first-child {
+    padding-top: 0px;
+}
+
+.abstractwrapper>h3 {
+    padding-top: 10px;
+}
+
+.abstractwrapper>h2 {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+/* Navigation main tabs in class tabbar */
+.tabbar {
+    position: relative;
+    clear: both;
+    display: table;
+    width: 100%;
+    border-bottom: 1px solid #1000E8;
+}
+
+.tabbarcontainer {
+    display: table-cell;
+}
+
+.tabbarstatus {
+    display: table-cell;
+    text-align: right;
+    color: black;
+    /* color: #666; */
+}
+
+.tabbar ul {
+    padding: 5px 0px 5px 0px;
+    margin-left: 0;
+    margin-bottom: 0;
+    text-align: left;
+}
+
+.tabbar ul li {
+    list-style: none;
+    display: inline;
+    margin-top: 0;
+}
+
+.tabbar ul li a {
+    padding: 5px 10px 5px 10px;
+    margin-left: 5px;
+    margin-right: 5px;
+    background: #F5F5F5;
+    text-decoration: none;
+    border-top: 1px solid #1000E8;
+    border-left: 1px solid #1000E8;
+    border-right: 1px solid #1000E8;
+}
+
+.tabbar ul li a:link {
+    color: black;
+    /* color: #666; */
+}
+
+.tabbar ul li a:visited {
+    color: black;
+    /* color: #666; */
+}
+
+.tabbar ul li a:link:hover, .tabbar ul li a:visited:hover {
+    color: #FF3E39;
+    text-decoration: none;
+}
+
+.tabbar ul li a.current, .tabbar ul li a.current:hover {
+    color: black;
+    /* color: #666; */
+    background: #FFFFFF;
+    text-decoration: none;
+    border-bottom: 2px solid white;
+}
+
+.sidebartab {
+    list-style: none;
+    padding: 0px;
+    margin: 2px 0;
+}
+
+.sidebar-aboutus {
+    margin-left:6px;
+}
+
+.sidebartab>li {
+    display: block;
+    /*background: url('/images/empty_circle.png') no-repeat right 5px; */
+    padding: 5px 20px 5px 0px;
+    min-height: 20px;
+    border: none;
+    border-top: 1px solid #DCDCDC;
+}
+
+.sidebartab>li a {
+    /* color: black; */
+    /* color: #333333; */
+}
+
+.sidebartab>li:first-child {
+    border-top: 1px hidden;
+}
+
+.sidebartab>li a.current {
+    /* color: #FF3E39; */
+    font-weight: bold;;
+}
+
+.sidebartab>li a:hover {
+    color: #FF3E39;
+    text-decoration: none;
+}
+
+/* Sub info styles ------------------------------------------------------------------------------------------------------ */
+
+.si {
+    /*border-bottom : 1px dotted #999; */
+    /* font-weight: bold; */
+    font-style: italic;
+    /* color: Red; */
+}
+
+.si_table {
+    border-collapse: collapse;
+    margin-left: 20px;
+    margin-top: 15px;
+    text-align: left;
+}
+
+.si_table td {
+    vertical-align: top;
+    padding: 7px;
+    border: thin solid #336699;
+}
+
+/* What's new page styles ------------------------------------------------------------------------------------------------------ */
+
+.whatsnewdivider {
+    margin: 15px 0px 7px 0px;
+    border: 1px solid #33A2FF;
+}
+
+.whatsnewhighlight {
+    color: #1000E8;
+    margin: 3px 0px;
+}
+
+.whatsnewdetails {
+    font-size: smaller;
+    margin: 3px 0px 7px 15px;
+}
+
+/* Error styles ------------------------------------------------------------------------------------------------------ */
+
+.errorwrapper {
+    margin-left: 100px;
+    width: 500px;
+}
+
+.errorblock {
+    color: #1000E8;
+    font-weight:bold;
+    margin-left: 25px;
+    margin-right: 25px;
+}
+
+.errorbox {
+    border: 1px solid Red;
+    padding: 5px;
+    margin: 7px 0px 7px 0px;
+}
+
+/* Archived/History styles ------------------------------------------------------------------------------------------- */
+
+.historywarning {
+    color: Red;
+    padding: 5px;
+    margin: 2px 2px 7px 2px;
+    text-align: left;
+    vertical-align: top;
+    /*
+	border: 1px solid #1000E8;
+	background-color: #E6FFD5;
+*/
+}
+
+.bodysuperseded, .bodywithdrawn {
+    /* background-image : url(/images/back_superseded.gif); */
+}
+
+/* MMDH styles ---------------------------------------------------------------------------------------------------- */
+
+.mmdhlocation {
+    list-style: none outside;
+    list-style-image: none;
+    border: none;
+    padding: 0px 0px 0px 7px;
+    margin: 2px 0px 2px 20px;
+}
+
+#mmdhsd {
+    margin: 10px;
+    margin-bottom: 50px;
+}
+
+#mmdhsd table tbody td {
+    padding: 3px;
+}
+
+.mmdhtable {
+    display: table;
+    border-collapse: collapse;
+    margin-left: 20px;
+    margin-top: 15px;
+    text-align: left;
+}
+
+.mmdhtable th {
+    background: #EFEFEF;
+    vertical-align: baseline;
+    padding: 5px 7px 5px 7px;
+    border-bottom: 1px solid #1000E8;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-weight: normal;
+    text-align: left;
+}
+
+.mmdhtable th:last-child {
+    border-right: none;
+}
+
+.mmdhtable td {
+    display: table-cell;
+    vertical-align: top;
+    padding: 5px 7px 5px 7px;
+    border-left: 1px solid #EBEBEB;
+    border-right: none;
+    border-top: 1px solid #EBEBEB;
+}
+
+.mmdhtable td:first-child {
+    border-left: none;
+}
+
+.mmdhtable tr:hover {
+    background: #E6F2FE;
+}
+
+.mmdhtable2 {
+    display: table;
+    border-collapse: collapse;
+    margin-left: 20px;
+    margin-top: 15px;
+    text-align: left;
+}
+
+.mmdhtable2 td {
+    display: table-cell;
+    vertical-align: top;
+    padding: 5px 7px 5px 7px;
+    border: 2px solid White;
+    background: #EFEFEF;
+}
+
+.mmdhref {
+    font-size: smaller;
+    white-space: nowrap;
+    margin-left: 25px;
+}
+
+.mmdh_revision_popup {
+    color: #008000;
+}
+
+.mmdhtableouter {
+    background-color: #EFEFEF;
+    margin: 25px 7px 20px 7px;
+    padding: 7px 7px 7px 7px;
+    border: none;
+}
+
+.mmdhtableinner {
+    background-color: white;
+    padding: 7px 7px 7px 7px;
+    margin-top: 5px;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: larger;
+}
+
+.mmdhtableinner table {
+    display: table;
+    border-collapse: collapse;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.mmdhtableinner td, .mmdhtableinner th {
+    padding-left: 5px;
+}
+
+.mmdhtableinner td table, .mmdhtableinner th table {
+    margin: 0px;
+}
+
+.mmdh_status_grey {
+    background-color: Silver;
+    -webkit-print-color-adjust: exact;
+}
+
+.mmdhprinttitle {
+    background-color: #D8BFD8;
+}
+
+.mmdhprinttable {
+    background-color: White;
+    padding: 7px 7px 7px 7px;
+    font-family: "Times New Roman";
+    font-size: larger;
+}
+
+.mmdhprinttable table {
+    display: table;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.mmdhprinttable th {
+    padding-left: 5px;
+}
+
+.mmdhfigs {
+    margin-left: 15px;
+    font-size: smaller;
+    font-style: italic;
+}
+
+.mmdhheader {
+    padding: 7px 7px 7px 7px;
+    margin: 0px;
+    background-color: #EFEFEF;
+    width: 100%;
+    height: 20px;
+}
+
+.mmdhtitle {
+    float: left;
+    font-size: 12px;
+}
+
+.mmdhoptions {
+    float: right;
+    text-align: right;
+    padding-right: 7px;
+}
+
+#mmdhoptionsheader {
+    border: none;
+}
+
+.mmdhcontent {
+    padding: 7px;
+}
+
+.mmdhfigtitle {
+    clear: both;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.mmdhimg {
+    clear: both;
+    text-align: center;
+}
+
+#mmdhgreywarning {
+    padding: 7px 0px 7px 20px;
+    font-style: italic;
+    font-weight: bold;
+}
+
+#mmdhtablescontainer {
+    clear: both;
+}
+
+#mmdhpage .wrapper {
+    max-width: 95%;
+}
+
+.mmdhnotcurrent {
+    font-weight: bold;
+    background-color: yellow;
+    border: 1px solid red;
+    padding: 7px;
+    margin-top: 7px;
+    margin-bottom: 15px;
+}
+
+/* Generic styles ---------------------------------------------------------------------------------------------------- */
+
+.helptitle {
+    color: #1000E8;
+}
+
+.scalepic {
+    width: 100%;
+    max-width: 400px;
+}
+
+.aglabel {
+    /*   
+   font-family : "Times New Roman", Times, serif;
+   font-size : 14px;
+*/
+}
+
+.xrefsymbol {
+    color: #00AB4E;
+    font-family: sans-serif;
+    text-decoration: none;
+    cursor: help;
+}
+
+.smalltext {
+    font-size: xx-small;
+}
+
+#subindicator {
+    position: fixed;
+    right: 0px;
+    bottom: 0px;
+    background: #E6E6FA;
+    padding: 5px 5px 5px 5px;
+    font-size: xx-small;
+}
+
+.warning {
+    font-weight: bold;
+    color: Red;
+}
+
+.condensed {
+    margin: 0px 0px 0px 0px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    clear: both;
+}
+
+.committeeblock {
+    margin-top: 15px;
+}
+
+.whatsnewdi {
+    border: 1px solid #1000E8;
+    background-color: #F8F8FF;
+    padding: 20px 20px 20px 50px;
+    margin: 5px 5px 5px 5px;
+    background-image: url(/images/new48.png);
+    background-position: left;
+    background-repeat: no-repeat;
+    font-weight: bold;
+}
+
+.promo {
+    color: white;
+    min-height: 70px;
+    padding: 20px 20px 20px 20px;
+    margin: 0px;
+    background-image: url(/images/headers/headerbanner3.png);
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.whatsnewprog {
+    border: 1px solid #F5F5F5;
+    background-color: #F8F8FF;
+    padding: 5px 5px 5px 30px;
+    margin: 0px;
+    background-image: url(/images/new24.png);
+    background-position: left;
+    background-repeat: no-repeat;
+    font-weight: bold;
+}
+
+.whatsnewtabmenu {
+    border: 1px solid #F5F5F5;
+    background-color: #F8F8FF;
+    padding: 5px 30px 5px 5px;
+    margin: 0px;
+    background-image: url(/images/new14.png);
+    background-position: 95%;
+    background-repeat: no-repeat;
+    font-weight: bold;
+}
+
+.genericbutton {
+    padding: 3px 5px;
+    margin: 5px;
+}
+
+.genericselect {
+    background-color: #F0F8FF;
+    color: #2F4F4F;
+    border: 1px solid #4682B4;
+    font-size: 13px;
+    padding: 3px 7px;
+    margin-left: 7px;
+}
+
+.ihsonly {
+    background-color: #F0F8FF;
+    color: #2F4F4F;
+    font-size: smaller;
+    padding: 5px;
+    margin-top: 7px;
+}
+
+
+/* Styles for Collection pages ------------------------------------------------------------------------------------ */
+
+.coltitle {
+    margin-left: 20px;
+    margin-bottom: 10px;
+}
+
+.colref {
+    font-size: 9px;
+    color: Gray;
+}
+
+/* TEMP styles */
+.quizheader {
+    font-size: larger;
+    color: red;
+    text-align: center;
+    padding: 5px 0px 10px 0px;
+}
+
+.quizheader a:visited, .quizheader a, .quizheader a:hover {
+    color: red;
+    text-decoration: none;
+}
+
+.random1 {
+    color: grey;
+    padding: 7px;
+    margin: 10px;
+    border: 1px solid red;
+}
+
+
+/* Equations */
+
+.teqn {
+    font-family: 'Times New Roman', 'Nimbus Roman No9 L', 'Freeserif', Times, serif;
+    font-size: larger;
+    white-space: nowrap;
+}
+
+.teqn sup {
+    font-size: 0.83em;
+    vertical-align: super;
+    line-height: 0;
+}
+
+.teqn sub {
+    font-size: 0.83em;
+    vertical-align: sub;
+    line-height: 0;
+}
+
+/* Automotive */
+.segment {
+    clear: both;
+    padding: 10px 0px 10px 0px;
+}
+
+.segment .left {
+    float: left;
+    width: 25%;
+    padding-bottom: 20px;
+}
+
+.segment .right {
+    float: right;
+    width: 70%;
+    padding-bottom: 20px;
+}
+
+.autofooter {
+    max-width: 800px;
+    width: 100%;
+    margin: 20px 0px 50px 0px;
+}
+
+.brochurelink {
+    clear: both;
+    border-top: 1px solid #1000E8;
+    border-bottom: 1px solid #1000E8;
+    text-align: center;
+    padding: 3px 0px 3px 0px;
+    margin: 3px 0px 3px 0px;
+    background-color: aliceblue;
+}
+
+/* MMPDS */
+.mmpdstable {
+    margin: 15px 10px 15px 45px;
+    white-space: nowrap;
+}
+
+.mmpdstable td {
+    padding: 4px;
+}
+
+.mmpdstable td:last-child {
+    width: 100%;
+}
+
+.supersededcurrent {
+    font-weight: bold;
+    color: red;
+}

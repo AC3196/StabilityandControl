@@ -1,0 +1,54 @@
+/* header.plc styles */
+#headerbody {
+   background-color : #1000E8;
+   font-size : 13px;
+   color : #F0FFFF;
+   margin : 0px 5px 0px 5px;
+   min-width: 1000px;
+   font-family: Poppins-Light, Arial, Helvetica, Sans-Serif;
+}
+
+#headerbody a {
+   color : white;
+   text-decoration : none;
+}
+
+#headerbody a:hover {
+   color : red;
+	text-decoration : underline;
+}
+
+#headerbody a:visited {
+   color : white;
+   text-decoration : none;
+}
+
+.header-control {
+	height: 30px;
+	padding: 3px 6px 3px 6px;
+	font-size: 12px;
+}
+
+.header-control option {
+	padding: 3px 6px;
+}
+
+.header-title {
+   font-weight:bold;
+   font-size: 26px;
+} 
+
+.header-logo {
+   height:20px;
+   margin-top:9px;
+   vertical-align: top;
+}
+
+.header-docref {
+   padding-top:5px;
+   padding-left: 10px;;
+}
+
+.header-glyph {
+   color: black
+}

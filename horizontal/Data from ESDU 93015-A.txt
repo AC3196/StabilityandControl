@@ -1,0 +1,12 @@
+Own
+data
+
+results.out  **** FOR ONLINE USE PLEASE LEAVE THIS LINE UNMODIFIED ****
+3D
+N
+6.21
+0.4
+0.5
+0
+1
+0.424
